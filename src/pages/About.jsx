@@ -1,16 +1,30 @@
- function About() {
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-100 via-blue-100 to-indigo-100 py-16 px-6">
+ function About ({theme}){
 
+  return (
+    <div
+      className={`min-h-screen py-16 px-6 ${
+        theme === "dark"
+          ? "bg-gradient-to-br from-slate-900 via-indigo-900 to-black"
+          : "bg-gradient-to-br from-purple-100 via-blue-100 to-indigo-100"
+      }`}
+    >
       <div className="max-w-5xl mx-auto">
 
         {/* Heading */}
-        <h1 className="text-5xl font-bold text-center text-purple-700 mb-5">
-          About section..!
+        <h1
+          className={`text-5xl font-bold text-center mb-5 ${
+            theme === "dark" ? "text-white" : "text-purple-700"
+          }`}
+        >
+          About Section..!
         </h1>
 
         {/* Description */}
-        <p className="text-center text-gray-700 text-lg leading-8 max-w-3xl mx-auto mb-12">
+        <p
+          className={`text-center text-lg leading-8 max-w-3xl mx-auto mb-12 ${
+            theme === "dark" ? "text-gray-300" : "text-gray-700"
+          }`}
+        >
           EduLearn is a simple online learning platform created to help
           students learn new skills in an easy and organized way. Our aim is
           to provide a better learning experience with a clean and user-friendly
@@ -20,42 +34,61 @@
         {/* Cards */}
         <div className="grid md:grid-cols-2 gap-8">
 
-          {/* Mission */}
-          <div className="bg-purple-400 rounded-2xl shadow-lg p-8 text-center hover:scale-105 hover:shadow-2xl transition duration-300">
-
+          {/* Goal */}
+          <div
+            className={`rounded-2xl shadow-lg p-8 text-center hover:scale-105 hover:shadow-2xl transition duration-300 ${
+              theme === "dark" ? "bg-slate-800" : "bg-purple-400"
+            }`}
+          >
             <div className="text-5xl mb-4">🎯</div>
 
-            <h2 className="text-2xl font-bold text-purple-700 mb-3">
-              Our Goal..
+            <h2
+              className={`text-2xl font-bold mb-3 ${
+                theme === "dark" ? "text-white" : "text-purple-700"
+              }`}
+            >
+              Our Goal
             </h2>
 
-            <p className="text-gray-600 leading-7">
+            <p
+              className={`leading-7 ${
+                theme === "dark" ? "text-gray-300" : "text-gray-600"
+              }`}
+            >
               To make learning simple, accessible, and enjoyable for every
               student through modern online education.
             </p>
-
           </div>
 
           {/* Vision */}
-          <div className="bg-purple-400 rounded-2xl shadow-lg p-8 text-center hover:scale-105 hover:shadow-2xl transition duration-300">
-
+          <div
+            className={`rounded-2xl shadow-lg p-8 text-center hover:scale-105 hover:shadow-2xl transition duration-300 ${
+              theme === "dark" ? "bg-slate-800" : "bg-purple-400"
+            }`}
+          >
             <div className="text-5xl mb-4">🚀</div>
 
-            <h2 className="text-2xl font-bold text-indigo-700 mb-3">
+            <h2
+              className={`text-2xl font-bold mb-3 ${
+                theme === "dark" ? "text-white" : "text-indigo-700"
+              }`}
+            >
               Our Vision
             </h2>
 
-            <p className="text-gray-600 leading-7">
+            <p
+              className={`leading-7 ${
+                theme === "dark" ? "text-gray-300" : "text-gray-600"
+              }`}
+            >
               To inspire students to grow their knowledge and build a successful
               future with continuous learning.
             </p>
-
           </div>
 
         </div>
 
       </div>
-
     </div>
   );
 }

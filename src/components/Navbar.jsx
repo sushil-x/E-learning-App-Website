@@ -1,6 +1,7 @@
- import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import { IoMoon, IoSunny } from "react-icons/io5";
 
-function Navbar() {
+function Navbar({ theme, setTheme }) {
   return (
     <nav className="sticky top-0 z-50 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 shadow-xl">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-8 py-4">
@@ -56,6 +57,15 @@ function Navbar() {
           >
             Contact
           </NavLink>
+
+          <button
+            onClick={() =>
+              setTheme(theme === "dark" ? "light" : "dark")
+            }
+            className="text-white text-2xl p-2 rounded-full hover:bg-white/20 hover:scale-110 transition-all duration-300"
+          >
+            {theme === "dark" ? <IoMoon /> : <IoSunny />}
+          </button>
 
         </div>
       </div>

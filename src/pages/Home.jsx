@@ -1,60 +1,140 @@
- function Home() {
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-100 py-16 px-6">
+import { useState } from "react";
 
+function Home({ theme }) {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div
+      className={`min-h-screen py-16 px-6 ${theme === "dark"
+        ? "bg-gradient-to-br from-slate-900 via-indigo-900 to-black"
+        : "bg-gradient-to-br from-blue-100 via-indigo-100 to-purple-100"
+        }`}
+    >
       <div className="max-w-6xl mx-auto">
 
-        {/* Heading */}
-        <h1 className="text-5xl font-bold text-center text-blue-700 mb-5">
-          Welcome to SS E-learning App..
-        </h1>
+        {/* Hero Section */}
+        <div className="text-center">
 
-        {/* Description */}
-        <p className="text-center text-gray-700 text-lg leading-8 max-w-4xl mx-auto mb-14">
-          EduLearn is a simple and modern online learning platform designed to
-          help students improve their knowledge and technical skills. Our goal
-          is to provide an easy learning experience with well-organized courses,
-          a clean interface, and a user-friendly environment where everyone can
-          learn and grow at their own pace.
-        </p>
+          <h1
+            className={`text-5xl font-bold mb-6 ${theme === "dark" ? "text-white" : "text-blue-700"
+              }`}
+          >
+            Welcome to SS E-Learning Platform
+          </h1>
 
-        {/* Cards */}
-        <div className=" grid md:grid-cols-2 gap-8">
+          <p
+            className={`text-lg max-w-3xl mx-auto leading-8 ${theme === "dark" ? "text-gray-300" : "text-gray-700"
+              }`}
+          >
+            Learn programming in a simple and interactive way. Build your
+            skills with modern technologies and improve your career through
+            quality online learning.
+          </p>
 
-          {/* Card 1 */}
-          <div className="bg-purple-400 rounded-2xl shadow-lg p-8 text-center hover:scale-105 hover:shadow-2xl transition duration-300">
+        </div>
+
+        {/* Features */}
+        <div className="grid md:grid-cols-2 gap-8 mt-16">
+
+          <div
+            className={`rounded-2xl p-8 shadow-xl hover:scale-105 transition ${theme === "dark"
+              ? "bg-slate-800"
+              : "bg-purple-400"
+              }`}
+          >
             <div className="text-5xl mb-4">📚</div>
 
-            <h2 className="text-2xl font-bold text-blue-700 mb-3">
+            <h2
+              className={`text-2xl font-bold mb-3 ${theme === "dark"
+                ? "text-white"
+                : "text-blue-700"
+                }`}
+            >
               Online Courses
             </h2>
 
-            <p className="text-gray-600 leading-7">
-              Discover a variety of online courses designed to improve your
-              programming skills and build a strong foundation in modern
-              technologies.
+            <p
+              className={`leading-7 ${theme === "dark"
+                ? "text-gray-300"
+                : "text-gray-700"
+                }`}
+            >
+              Learn HTML, CSS, JavaScript and React with easy examples and
+              practical projects.
             </p>
+
           </div>
 
-          {/* Card 2 */}
-          <div className="bg-purple-400 rounded-2xl shadow-lg p-8 text-center hover:scale-105 hover:shadow-2xl transition duration-300">
+          <div
+            className={`rounded-2xl p-8 shadow-xl hover:scale-105 transition ${theme === "dark"
+              ? "bg-slate-800"
+              : "bg-purple-400"
+              }`}
+          >
             <div className="text-5xl mb-4">💻</div>
 
-            <h2 className="text-2xl font-bold text-indigo-700 mb-3">
+            <h2
+              className={`text-2xl font-bold mb-3 ${theme === "dark"
+                ? "text-white"
+                : "text-blue-700"
+                }`}
+            >
               Skill Development
             </h2>
 
-            <p className="text-gray-600 leading-7">
-              Learn practical concepts through simple content and improve your
-              confidence by developing technical skills for future career
-              opportunities.
+            <p
+              className={`leading-7 ${theme === "dark"
+                ? "text-gray-300"
+                : "text-gray-700"
+                }`}
+            >
+              Improve your coding skills by learning modern web development
+              technologies step by step.
             </p>
+
+          </div>
+
+        </div>
+
+        {/* Visitor Counter */}
+
+        <div className="mt-16 text-center">
+
+          <h2
+            className={`text-3xl font-bold mb-6 ${theme === "dark" ? "text-white" : "text-blue-700"
+              }`}
+          >
+            Visitor Counter
+          </h2>
+
+          <div
+            className={`text-5xl font-bold mb-8 ${theme === "dark" ? "text-yellow-300" : "text-purple-700"
+              }`}
+          >
+            {count}
+          </div>
+
+          <div className="flex justify-center gap-5">
+
+            <button
+              onClick={() => setCount(count + 1)}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl shadow-lg transition duration-300"
+            >
+              Count +
+            </button>
+
+            <button
+              onClick={() => setCount(0)}
+              className="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl shadow-lg transition duration-300"
+            >
+              Reset
+            </button>
+
           </div>
 
         </div>
 
       </div>
-
     </div>
   );
 }
